@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -45,12 +46,13 @@ public class PedidoService {
         MetodoPago metodoPago = metodoPagoRepository.findById(request.getIdMetodoPago())
                 .orElseThrow(() -> new IllegalArgumentException("Método de pago no válido"));
 
-        Estado estadoInicial = estadoRepository.findByNombre("Pagado")
+        // No hay pasarela de pago integrada; un pedido nuevo no debe figurar como pagado.
+        Estado estadoInicial = estadoRepository.findByNombre("Pendiente")
                 .orElseGet(() -> estadoRepository.findById(1)
                         .orElseThrow(() -> new RuntimeException("Estado inicial no configurado en BD")));
 
         Pedido pedido = Pedido.builder()
-                .nroOrden("BH-" + System.currentTimeMillis())
+                .nroOrden("BH-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12).toUpperCase())
                 .usuario(usuario)
                 .metodoPago(metodoPago)
                 .estado(estadoInicial)
@@ -85,7 +87,7 @@ public class PedidoService {
                 : 0;
 
         for (DetallePedidoRequestDTO item : request.getDetalles()) {
-            Libro libro = libroRepository.findById(item.getIdLibro())
+            Libro libro = libroRepository.findByIdForUpdate(item.getIdLibro())
                     .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado con ID: " + item.getIdLibro()));
 
             if (libro.getStock() < item.getCantidad()) {

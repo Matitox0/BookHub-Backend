@@ -1,6 +1,6 @@
 package com.example.Bookhub_EP3.controller;
 
-import com.example.Bookhub_EP3.model.Comuna;
+import com.example.Bookhub_EP3.DTO.ComunaCatalogoDTO;
 import com.example.Bookhub_EP3.model.Estado;
 import com.example.Bookhub_EP3.model.MetodoPago;
 import com.example.Bookhub_EP3.model.Region;
@@ -47,7 +47,11 @@ public class CatalogoController {
 
     @GetMapping("/regiones/{idRegion}/comunas")
     @Operation(summary = "Listar comunas de una región")
-    public ResponseEntity<List<Comuna>> listarComunasPorRegion(@PathVariable Integer idRegion) {
-        return ResponseEntity.ok(comunaRepository.findByRegionIdRegion(idRegion));
+    public ResponseEntity<List<ComunaCatalogoDTO>> listarComunasPorRegion(@PathVariable Integer idRegion) {
+        List<ComunaCatalogoDTO> comunas = comunaRepository.findByRegionIdRegion(idRegion).stream()
+                .map(comuna -> new ComunaCatalogoDTO(
+                        comuna.getIdComuna(), comuna.getNombre(), comuna.getRegion().getIdRegion()))
+                .toList();
+        return ResponseEntity.ok(comunas);
     }
 }

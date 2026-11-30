@@ -57,7 +57,7 @@ class PedidoServiceTest {
 
         estadoMock = Estado.builder()
                 .idEstado(2)
-                .nombre("Pagado")
+                .nombre("Pendiente")
                 .build();
 
         libroMock = Libro.builder()
@@ -78,8 +78,8 @@ class PedidoServiceTest {
 
         when(usuarioRepository.findByEmail("cliente@bookhub.cl")).thenReturn(Optional.of(usuarioMock));
         when(metodoPagoRepository.findById(1)).thenReturn(Optional.of(metodoPagoMock));
-        when(estadoRepository.findByNombre("Pagado")).thenReturn(Optional.of(estadoMock));
-        when(libroRepository.findById(10)).thenReturn(Optional.of(libroMock));
+        when(estadoRepository.findByNombre("Pendiente")).thenReturn(Optional.of(estadoMock));
+        when(libroRepository.findByIdForUpdate(10)).thenReturn(Optional.of(libroMock));
         when(pedidoRepository.save(any(Pedido.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
@@ -104,8 +104,8 @@ class PedidoServiceTest {
 
         when(usuarioRepository.findByEmail("cliente@bookhub.cl")).thenReturn(Optional.of(usuarioMock));
         when(metodoPagoRepository.findById(1)).thenReturn(Optional.of(metodoPagoMock));
-        when(estadoRepository.findByNombre("Pagado")).thenReturn(Optional.of(estadoMock));
-        when(libroRepository.findById(10)).thenReturn(Optional.of(libroMock));
+        when(estadoRepository.findByNombre("Pendiente")).thenReturn(Optional.of(estadoMock));
+        when(libroRepository.findByIdForUpdate(10)).thenReturn(Optional.of(libroMock));
 
         // Act & Assert
         IllegalStateException exception = assertThrows(IllegalStateException.class, () ->
