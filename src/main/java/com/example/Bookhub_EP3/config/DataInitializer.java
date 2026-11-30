@@ -20,6 +20,7 @@ import com.example.Bookhub_EP3.repository.RegionRepository;
 import com.example.Bookhub_EP3.repository.RolRepository;
 import com.example.Bookhub_EP3.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -29,6 +30,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class DataInitializer implements CommandLineRunner {
 
     private final RolRepository rolRepository;
@@ -43,7 +45,7 @@ public class DataInitializer implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
 
     // Es obligatoria para evitar cuentas demo con contraseñas conocidas.
-    @org.springframework.beans.factory.annotation.Value("${app.seed.password}")
+    @org.springframework.beans.factory.annotation.Value("${app.seed.password:}")
     private String seedPassword;
 
     @Override
@@ -64,9 +66,13 @@ public class DataInitializer implements CommandLineRunner {
             }
         }
 
-        crearUsuarioSiNoExiste("Admin BookHub", "admin@bookhub.cl", seedPassword, rolAdmin);
-        crearUsuarioSiNoExiste("Vendedor BookHub", "vendedor@bookhub.cl", seedPassword, rolVendedor);
-        crearUsuarioSiNoExiste("Cliente BookHub", "cliente@bookhub.cl", seedPassword, rolCliente);
+        if (seedPassword != null && !seedPassword.isBlank()) {
+            crearUsuarioSiNoExiste("Admin BookHub", "admin@bookhub.cl", seedPassword, rolAdmin);
+            crearUsuarioSiNoExiste("Vendedor BookHub", "vendedor@bookhub.cl", seedPassword, rolVendedor);
+            crearUsuarioSiNoExiste("Cliente BookHub", "cliente@bookhub.cl", seedPassword, rolCliente);
+        } else {
+            log.warn("SEED_PASSWORD no está configurada; se omite la creación de cuentas demo.");
+        }
 
         // Datos de demostración para que el catálogo y el checkout funcionen
         // desde el primer arranque, incluso con una base de datos vacía.

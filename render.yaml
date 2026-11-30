@@ -25,6 +25,6 @@ services:
       - key: PGCHANNELBINDING
         value: require
       - key: CORS_ORIGINS
-        value: https://bookhub-react.onrender.com
+        value: https://book-hub-react.vercel.app,https://bookhub-react.onrender.com
       - key: JAVA_TOOL_OPTIONS
         value: -XX:MaxRAMPercentage=75

@@ -8,6 +8,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.example.Bookhub_EP3.repository.LibroRepository;
 import com.example.Bookhub_EP3.repository.RegionRepository;
+import com.example.Bookhub_EP3.repository.UsuarioRepository;
 import com.example.Bookhub_EP3.config.DataInitializer;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,7 +16,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = "app.seed.password=")
 @AutoConfigureMockMvc
 class BookhubEp3ApplicationTests {
 
@@ -29,6 +30,9 @@ class BookhubEp3ApplicationTests {
 	private RegionRepository regionRepository;
 
 	@Autowired
+	private UsuarioRepository usuarioRepository;
+
+	@Autowired
 	private DataInitializer dataInitializer;
 
 	@Test
@@ -39,6 +43,7 @@ class BookhubEp3ApplicationTests {
 	void inicializaCatalogoYEntregaComunasEnFormatoSeguro() throws Exception {
 		assertThat(libroRepository.count()).isGreaterThan(0);
 		assertThat(regionRepository.count()).isGreaterThan(0);
+		assertThat(usuarioRepository.count()).isZero();
 
 		Integer idRegion = regionRepository.findAll().get(0).getIdRegion();
 		mockMvc.perform(get("/api/v1/catalogos/regiones/{idRegion}/comunas", idRegion))
