@@ -14,6 +14,8 @@ import java.util.List;
 public interface LibroRepository extends JpaRepository<Libro, Integer> {
     List<Libro> findByTituloContainingIgnoreCaseOrAutorContainingIgnoreCase(String titulo, String autor);
 
+    boolean existsByTituloIgnoreCaseAndAutorIgnoreCase(String titulo, String autor);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select libro from Libro libro where libro.idLibros = :id")
     java.util.Optional<Libro> findByIdForUpdate(@Param("id") Integer id);

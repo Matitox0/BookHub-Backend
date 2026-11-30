@@ -132,10 +132,6 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void sembrarLibrosDemo() {
-        if (libroRepository.count() > 0) {
-            return;
-        }
-
         Editorial editorial = crearEditorialSiNoExiste("Editorial BookHub");
 
         crearLibroDemo(editorial, "La Metamorfosis", "Franz Kafka", 5000, 10, 0, "Ficción",
@@ -174,6 +170,10 @@ public class DataInitializer implements CommandLineRunner {
     private void crearLibroDemo(Editorial editorial, String titulo, String autor, Integer precio,
                                  Integer stock, Integer descuento, String categoriaNombre,
                                  String detalle, String imagenUrl) {
+        if (libroRepository.existsByTituloIgnoreCaseAndAutorIgnoreCase(titulo, autor)) {
+            return;
+        }
+
         Categoria categoria = crearCategoriaSiNoExiste(categoriaNombre);
 
         Libro libro = Libro.builder()
