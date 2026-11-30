@@ -12,13 +12,12 @@ Copia `.env.example` como `.env` (no se sube al repositorio) o defínelas en el 
 
 | Variable | Obligatoria | Descripción |
 |---|---|---|
-| `DB_URL` | Sí | `jdbc:postgresql://HOST:5432/BD?sslmode=require` |
-| `DB_USERNAME` / `DB_PASSWORD` | Sí | Credenciales de la base de datos |
+| `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Sí | Variables compatibles con Neon; define además `PGSSLMODE=require` y `PGCHANNELBINDING=require`. Alternativamente puedes usar `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. |
 | `JWT_SECRET` | **Sí** | Secreto Base64 para firmar JWT. Genera uno con `openssl rand -base64 32` |
 | `JWT_EXPIRATION` | No | Vida del access token en ms (15 min por defecto) |
 | `JWT_REFRESH_EXPIRATION` | No | Vida del refresh token en ms (7 días por defecto) |
-| `SEED_PASSWORD` | No | Clave de los usuarios demo (por defecto `123456`; cámbiala en producción) |
-| `CORS_ORIGINS` | No | Orígenes permitidos separados por coma (por defecto `*`) |
+| `SEED_PASSWORD` | **Sí** | Clave segura para crear las cuentas demo de admin, vendedor y cliente |
+| `CORS_ORIGINS` | No | Orígenes permitidos separados por coma (por defecto localhost:5173 y localhost:3000) |
 
 ## Ejecutar
 ```bash
@@ -26,7 +25,7 @@ Copia `.env.example` como `.env` (no se sube al repositorio) o defínelas en el 
 ./mvnw test                   # pruebas unitarias
 ```
 El esquema se crea/actualiza automáticamente (`ddl-auto=update`) y `DataInitializer` siembra roles,
-estados, métodos de pago y tres usuarios demo: `admin@bookhub.cl`, `vendedor@bookhub.cl`, `cliente@bookhub.cl`.
+estados, métodos de pago y tres usuarios demo: `admin@bookhub.cl`, `vendedor@bookhub.cl`, `cliente@bookhub.cl`. Las tres cuentas usan la clave configurada en `SEED_PASSWORD`.
 
 ## Autenticación (JWT)
 1. `POST /api/v1/auth/login` o `/auth/register` → devuelve `token` (access) y `refreshToken`.
@@ -43,7 +42,7 @@ estados, métodos de pago y tres usuarios demo: `admin@bookhub.cl`, `vendedor@bo
 | Escritura de libros/categorías/editoriales, usuarios, estado de pedidos | ADMIN |
 
 ## Endpoints principales (`/api/v1`)
-- `auth`: `POST /register`, `POST /login`, `POST /refresh`
+- `auth`: `POST /register`, `POST /login`, `POST /refresh`, `GET /me` (autenticado)
 - `libros`: CRUD (incluye `descuento` 0–99 y `precioFinal` calculado)
 - `categorias`, `editoriales`: CRUD
 - `usuarios`: CRUD (ADMIN)
@@ -55,5 +54,4 @@ Respuesta JSON `{ timestamp, status, error }`: 400 validación, 401 no autentica
 403 sin permisos, 404 no encontrado, 409 conflicto de integridad, 500 error interno.
 
 ## Despliegue en Render (Docker)
-Usa el `Dockerfile` y `render.yaml`. Configura `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`
-(`JWT_SECRET` se genera automáticamente) y, idealmente, `CORS_ORIGINS` con la URL del frontend.
+Usa el `Dockerfile` y `render.yaml`. Configura las variables `PG*` de Neon, `SEED_PASSWORD` y `CORS_ORIGINS` con la URL pública del frontend. `JWT_SECRET` se genera automáticamente. No subas `.env` ni publiques credenciales reales; rota cualquier contraseña que haya quedado expuesta.

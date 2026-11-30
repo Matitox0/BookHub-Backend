@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -37,5 +38,11 @@ public class AuthController {
     @Operation(summary = "Renovar el token de acceso usando un refresh token válido")
     public ResponseEntity<AuthResponseDTO> refresh(@Valid @RequestBody RefreshRequestDTO request) {
         return ResponseEntity.ok(authService.refresh(request.getRefreshToken()));
+    }
+
+    @GetMapping("/me")
+    @Operation(summary = "Obtener el perfil del usuario autenticado y renovar su sesión")
+    public ResponseEntity<AuthResponseDTO> perfil(Authentication authentication) {
+        return ResponseEntity.ok(authService.perfil(authentication.getName()));
     }
 }

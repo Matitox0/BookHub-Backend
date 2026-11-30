@@ -63,6 +63,13 @@ public class AuthService {
         return construirRespuesta(usuario);
     }
 
+    /** Devuelve el perfil del usuario autenticado y renueva sus tokens. */
+    public AuthResponseDTO perfil(String email) {
+        Usuario usuario = usuarioRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado"));
+        return construirRespuesta(usuario);
+    }
+
     /** Renueva la sesión a partir de un refresh token válido. */
     public AuthResponseDTO refresh(String refreshToken) {
         if (!jwtService.isRefreshToken(refreshToken)) {
@@ -85,6 +92,7 @@ public class AuthService {
                 .nombre(usuario.getNombre())
                 .email(usuario.getEmail())
                 .rol(usuario.getRol().getNombre())
+                .generoFavorito(usuario.getGeneroFavorito())
                 .build();
     }
 

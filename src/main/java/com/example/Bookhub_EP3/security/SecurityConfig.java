@@ -39,7 +39,11 @@ public class SecurityConfig {
                 ).permitAll()
 
                 // 2. Login y registro
-                .requestMatchers("/api/v1/auth/**").permitAll()
+                .requestMatchers(
+                    "/api/v1/auth/login",
+                    "/api/v1/auth/register",
+                    "/api/v1/auth/refresh"
+                ).permitAll()
 
                 // 3. Catálogo público
                 .requestMatchers(HttpMethod.GET,

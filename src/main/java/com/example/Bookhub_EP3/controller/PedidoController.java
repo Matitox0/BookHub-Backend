@@ -57,4 +57,11 @@ public class PedidoController {
             @RequestParam Integer idEstado) {
         return ResponseEntity.ok(pedidoService.actualizarEstado(id, idEstado));
     }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Eliminar una orden (Solo ADMIN)")
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+        pedidoService.eliminar(id);
+        return ResponseEntity.noContent().build();
+    }
 }

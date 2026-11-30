@@ -123,4 +123,10 @@ public class PedidoService {
         pedido.setEstado(nuevoEstado);
         return pedidoRepository.save(pedido);
     }
+
+    @Transactional
+    public void eliminar(Integer idPedido) {
+        Pedido pedido = obtenerPorId(idPedido);
+        pedidoRepository.delete(pedido);
+    }
 }
