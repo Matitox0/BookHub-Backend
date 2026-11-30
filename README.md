@@ -4,7 +4,7 @@ API REST de BookHub construida con **Spring Boot**, **Spring Security + JWT**, *
 
 ## Requisitos
 
-- Java 17 o superior.
+- Java 21 (coincide con la imagen de construcción Docker).
 - PostgreSQL, por ejemplo Neon.
 
 ## Variables de entorno
@@ -44,6 +44,8 @@ Hibernate crea o actualiza el esquema. `DataInitializer` agrega roles, catálogo
 | Consultar pedidos | VENDEDOR, ADMIN |
 | Escribir catálogo, administrar usuarios y cambiar estados de pedidos | ADMIN |
 
+El rol VENDEDOR dispone de un panel de consulta en el frontend: puede revisar productos/detalle y pedidos/detalle sin permisos de escritura.
+
 ## Endpoints principales (`/api/v1`)
 
 - `auth`: `POST /register`, `POST /login`, `POST /refresh`, `GET /me`.
@@ -58,3 +60,7 @@ OpenAPI JSON: `/v3/api-docs`. Swagger UI: `/swagger-ui/index.html`.
 ## Despliegue en Render
 
 El blueprint usa Docker y necesita `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JWT_SECRET` y el origen real del frontend en `CORS_ORIGINS`. `SEED_PASSWORD` solo es necesaria para crear cuentas demo nuevas. No subas `.env` ni contraseñas reales a Git; rota cualquier clave que haya sido expuesta.
+
+## Documentación de la entrega
+
+El ERS, manual, matriz de pauta, documentación OpenAPI e integración frontend/backend están en la [carpeta docs del repositorio frontend](https://github.com/Matitox0/BookHub-React/tree/main/docs). La API en ejecución publica Swagger UI en `/swagger-ui/index.html` y OpenAPI JSON en `/v3/api-docs`.
