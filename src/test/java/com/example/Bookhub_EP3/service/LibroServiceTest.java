@@ -45,6 +45,7 @@ class LibroServiceTest {
                 24990,
                 12,
                 "Clásico de ciencia ficción en el planeta Arrakis",
+                10,
                 1,
                 List.of(2),
                 List.of("https://ejemplo.com/dune.jpg")
