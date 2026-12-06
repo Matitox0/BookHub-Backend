@@ -1,6 +1,11 @@
-# BookHub Backend (EP3)
+# BookHub Backend
 
-API REST de BookHub construida con **Spring Boot**, **Spring Security + JWT**, **JPA** y **PostgreSQL**. Swagger UI está disponible en `/swagger-ui/index.html`.
+API REST de BookHub construida con **Spring Boot**, **Spring Security + JWT**, **JPA** y **PostgreSQL**. Proyecto de la **Evaluación Final Transversal (EFT)** de DSY1104.
+
+- **API desplegada:** <https://bookhub-backend-1-kacu.onrender.com/api/v1>
+- **Swagger UI:** <https://bookhub-backend-1-kacu.onrender.com/swagger-ui/index.html>
+- **OpenAPI JSON:** <https://bookhub-backend-1-kacu.onrender.com/v3/api-docs>
+- **Frontend:** <https://book-hub-react-proyectos-fa0d.vercel.app>
 
 ## Requisitos
 
@@ -18,7 +23,7 @@ Copia `.env.example` a `.env` (no se sube a Git) o define las variables en el en
 | `JWT_EXPIRATION` | No | Duración del access token en ms; 15 minutos por defecto. |
 | `JWT_REFRESH_EXPIRATION` | No | Duración del refresh token en ms; 7 días por defecto. |
 | `SEED_PASSWORD` | No | Clave para crear las cuentas demo admin, vendedor y cliente. Si falta, no se crean cuentas demo nuevas y se conservan las existentes. |
-| `CORS_ORIGINS` | No | Orígenes frontend permitidos, separados por coma. El blueprint incluye el dominio activo de Vercel y el dominio esperado de Render. |
+| `CORS_ORIGINS` | No | Orígenes frontend permitidos, separados por coma. En producción: `https://book-hub-react-proyectos-fa0d.vercel.app`. El dominio antiguo `https://book-hub-react.vercel.app` no está permitido. |
 
 ## Ejecutar
 
@@ -57,9 +62,17 @@ El rol VENDEDOR dispone de un panel de consulta en el frontend: puede revisar pr
 
 OpenAPI JSON: `/v3/api-docs`. Swagger UI: `/swagger-ui/index.html`.
 
+## Pruebas
+
+```powershell
+.\mvnw.cmd test
+```
+
+Resultado del 06-12-2026: **15/15 pruebas exitosas** (contexto, autenticación, JWT, libros y pedidos). El detalle está en el [documento de cobertura](https://github.com/Matitox0/BookHub-React/blob/main/docs/Documento-de-Cobertura-Testing.md).
+
 ## Despliegue en Render
 
-El blueprint usa Docker y necesita `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JWT_SECRET` y el origen real del frontend en `CORS_ORIGINS`. `SEED_PASSWORD` solo es necesaria para crear cuentas demo nuevas. No subas `.env` ni contraseñas reales a Git; rota cualquier clave que haya sido expuesta.
+El blueprint usa Docker y necesita `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`, `JWT_SECRET` y el origen real del frontend en `CORS_ORIGINS`. `SEED_PASSWORD` solo es necesaria para crear cuentas demo nuevas. Las cuentas demo existen y fueron verificadas; la clave se comparte por un canal privado. No subas `.env` ni contraseñas reales a Git; rota cualquier clave que haya sido expuesta.
 
 ## Documentación de la entrega
 
